@@ -1,0 +1,10 @@
+# 国内 DNS 会把这些名字污染成电信地址（113.108.239.0/24、58.63.233.34）。
+# 父域已经或应当留在 gfw 硬名单，整段只问 8.8.8.8。
+# 上游 direct-list 里更具体的主机名（www.gstatic.com、fonts.googleapis.com、dl.google.com）
+# 不能写进 cn-exceptions，否则会抢在硬名单之前被判成国内。
+gstatic.com
+googleapis.com
+google.com
+recaptcha.net
+gvt1.com
+gvt2.com

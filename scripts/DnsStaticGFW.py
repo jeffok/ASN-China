@@ -7,6 +7,8 @@ Copyright © 2022 by Jeff, All Rights Reserved.
 
 from __future__ import annotations
 
+import os
+
 import requests
 
 from download_utils import github_mirror_urls
@@ -78,10 +80,24 @@ def write_txt(domains: list[str], path: str) -> None:
         f.write("\n".join(domains) + "\n")
 
 
+def force_global_domains() -> list[str]:
+    """国内 DNS 会污染、必须整段走全球 DNS 的后缀。"""
+    path = os.path.join(os.path.dirname(__file__), "force_global.txt")
+    found = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip().lower()
+            if line:
+                found.append(line)
+    return found
+
+
 def main() -> None:
     print(f"下载 GFW 域名列表: {GFW_URL}")
     domains = download_domains(GFW_URL)
-    print(f"获取 {len(domains)} 条域名")
+    extras = force_global_domains()
+    domains = sorted(set(domains) | set(extras))
+    print(f"获取 {len(domains)} 条域名（含 force_global {len(extras)} 条）")
 
     write_rsc(domains, OUTPUT_FILE)
     print(f"生成 {OUTPUT_FILE}")

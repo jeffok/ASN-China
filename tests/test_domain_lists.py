@@ -81,6 +81,15 @@ class CnExceptions_(unittest.TestCase):
         self.assertEqual(CnExceptions.shadowed_by_exceptions(exceptions, {"evil.apps.apple.com", "x.com"}),
                          ["evil.apps.apple.com"])
 
+    def test_force_global_suffix_not_cn_exception(self):
+        cn = {"www.gstatic.com", "fonts.googleapis.com", "dl.google.com", "apps.apple.com"}
+        parents = {"gstatic.com", "googleapis.com", "google.com", "apple.com"}
+        skip = CnExceptions.read_domains(CnExceptions.force_global_path())
+        self.assertEqual(
+            CnExceptions.compute_exceptions(cn, parents, skip),
+            ["apps.apple.com"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

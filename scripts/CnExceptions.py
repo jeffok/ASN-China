@@ -42,8 +42,20 @@ def strict_parents(domain: str):
         yield ".".join(labels[i:])
 
 
-def compute_exceptions(cn: set[str], parents: set[str]) -> list[str]:
-    return sorted(d for d in cn if any(p in parents for p in strict_parents(d)))
+def force_global_path() -> str:
+    return os.path.join(os.path.dirname(__file__), "force_global.txt")
+
+
+def compute_exceptions(cn: set[str], parents: set[str], skip: set[str] | None = None) -> list[str]:
+    """skip 中的域名及其子域不作为国内例外，留给 gfw 硬名单走全球 DNS。"""
+    skip = skip or set()
+
+    def kept(domain: str) -> bool:
+        if domain in skip or any(parent in skip for parent in strict_parents(domain)):
+            return False
+        return any(parent in parents for parent in strict_parents(domain))
+
+    return sorted(domain for domain in cn if kept(domain))
 
 
 def shadowed_by_exceptions(exceptions: list[str], hard: set[str]) -> list[str]:
@@ -60,8 +72,12 @@ def main() -> None:
     if not cn or not proxy:
         raise SystemExit("缺少 cn-domains.txt 或 proxy-domains.txt，请先运行 DomainLists.py")
 
-    hard = gfw | ai
-    exceptions = compute_exceptions(cn, proxy | hard)
+    skip = read_domains(force_global_path())
+    if not skip:
+        raise SystemExit(f"缺少或为空: {force_global_path()}")
+
+    hard = gfw | ai | skip
+    exceptions = compute_exceptions(cn, proxy | hard, skip)
     if len(exceptions) < MIN_EXCEPTIONS:
         raise SystemExit(f"cn-exceptions 仅 {len(exceptions)} 条，低于下限 {MIN_EXCEPTIONS}，拒绝发布")
 
