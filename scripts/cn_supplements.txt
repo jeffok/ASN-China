@@ -1,0 +1,12 @@
+# 三份上游都没有、需要按国内后缀处理的域名。
+# 已由上游覆盖、不要写进来：
+#   Loyalsoldier direct-list.txt、felixonmars accelerated-domains.china.conf
+#   已含 aliyuncs.com、appmifile.com、byteeffecttos.com 等。
+#   apple.china.conf 与 Loyalsoldier apple-cn.txt 只收 Apple 中国精确主机名，
+#   故意不收 apple.com、icloud.com、mzstatic.com 整域；这些父域在 proxy-list 里。
+#   windowsupdate.com、microsoft.com 同样留在代理名单，不整域改判国内。
+ibytedtos.com
+qyimg.com
+oppodownload.com
+feishu.com
+minimax.com

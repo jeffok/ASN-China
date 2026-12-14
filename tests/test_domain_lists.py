@@ -34,6 +34,21 @@ class ExtractDomainsPlain(unittest.TestCase):
         self.assertEqual(DomainLists.extract_domains_plain("baidu\n"), ["baidu"])
 
 
+class Supplements(unittest.TestCase):
+    def test_gap_domains_present_and_microsoft_apex_absent(self):
+        domains = set(DomainLists.load_supplements())
+        for name in (
+            "ibytedtos.com",
+            "qyimg.com",
+            "oppodownload.com",
+            "feishu.com",
+            "minimax.com",
+        ):
+            self.assertIn(name, domains)
+        for name in ("apple.com", "icloud.com", "microsoft.com", "windowsupdate.com", "aliyuncs.com"):
+            self.assertNotIn(name, domains)
+
+
 class RequireMin(unittest.TestCase):
     def test_below_min_fails(self):
         with self.assertRaises(SystemExit):

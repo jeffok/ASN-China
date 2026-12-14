@@ -125,6 +125,16 @@ def write_list(domains: list[str], path: str, header: str) -> None:
         f.write("\n".join(domains) + "\n")
 
 
+def supplements_path() -> str:
+    return os.path.join(os.path.dirname(__file__), "cn_supplements.txt")
+
+
+def load_supplements(path: str | None = None) -> list[str]:
+    """上游名单没收录、需要按国内后缀处理的域名。"""
+    with open(path or supplements_path(), encoding="utf-8") as f:
+        return extract_domains_plain(f.read())
+
+
 def main() -> None:
     # --- 国内域名（合并 Loyalsoldier direct-list + felixonmars accelerated-domains + apple）---
     print("下载国内域名列表...")
@@ -151,6 +161,10 @@ def main() -> None:
     except Exception as exc:
         print(f"  国内域名外部源不可达，回退到 release-files/cn-domains.txt: {exc}")
         cn_domains = set(extract_domains_plain(download_release_file("cn-domains.txt")))
+
+    extras = load_supplements()
+    cn_domains.update(extras)
+    print(f"  cn_supplements.txt: {len(extras)} 条")
 
     cn_sorted = sorted(cn_domains)
     require_min("cn-domains.txt", len(cn_sorted), MIN_COUNTS["cn-domains.txt"])
