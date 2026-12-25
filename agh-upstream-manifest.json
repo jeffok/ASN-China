@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-25T23:48:10Z",
+  "current_hash": "1bc0da53fa4dc53d347a5b0d7ef5688aa0be670ff80c07087f639b8a84be2126",
+  "previous_hash": "11bb4f17d801523b170b42715a58f4906b0f43034a560be0071646a5b4ffc752",
+  "count": 25766,
+  "added": 1,
+  "removed": 0,
+  "source": "proxy-list ∪ gfw ∪ pin ∪ ai (eTLD+1, no rank cutoff)",
+  "domains_file": "agh-upstream-domains.txt"
+}
